@@ -1,0 +1,103 @@
+:root {
+  --ink: #1b2455;
+  --chalk: #fffdf6;
+  --mango: #ffb42e;
+  --display: "Baloo Bhai 2", "Trebuchet MS", sans-serif;
+  --body: "Mukta Vaani", "Nirmala UI", "Segoe UI", sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #2a6fcd; color: var(--chalk); font: 500 1.2rem/1.5 var(--body); overflow-wrap: break-word; }
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+img, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--chalk); outline-offset: 3px; box-shadow: 0 0 0 7px var(--ink); }
+
+#world { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; touch-action: pan-y; }
+
+/* Titles are drawn like an anime logo: a light fill with a thick ink outline */
+h1, h2, .local, .phones a, .person {
+  font-family: var(--display); font-weight: 800; letter-spacing: -.01em;
+  -webkit-text-stroke: .15em var(--ink); paint-order: stroke fill; stroke-linejoin: round;
+}
+h1, h2 { line-height: .95; text-wrap: balance; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .35rem 1.3rem .25rem; border: 3px solid var(--ink); border-radius: 1.6rem; font: 700 1.1rem/1.2 var(--display); color: var(--ink); text-decoration: none; cursor: pointer; transition: transform .15s ease-out, background-color .15s; }
+.btn:active { transform: translateY(2px); }
+.btn-call { background: var(--mango); }
+.btn-call:hover { background: #ffcb6b; }
+.btn-soft { background: var(--chalk); }
+.btn-soft:hover { background: #dcebff; }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+
+.top { position: fixed; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem var(--gutter); pointer-events: none; }
+.top a, .top button { pointer-events: auto; }
+.brand { font: 800 1.6rem/1 var(--display); text-decoration: none; -webkit-text-stroke: .2em var(--ink); paint-order: stroke fill; transition: opacity .3s; }
+.at-door .brand { opacity: 0; pointer-events: none; }
+.links { display: flex; align-items: center; gap: 1.2rem; margin-left: auto; }
+.links > a:not(.btn) { min-height: 2.75rem; display: inline-flex; align-items: center; font: 700 1.2rem/1 var(--display); -webkit-text-stroke: .22em var(--ink); paint-order: stroke fill; text-decoration: none; }
+.links > a:not(.btn):hover { color: var(--mango); }
+
+/* The page lets taps through to the farm, except on text and buttons */
+#ride { position: relative; overflow-x: clip; pointer-events: none; }
+.stop { position: relative; }
+.scene { position: sticky; top: 0; height: 100vh; height: 100svh; padding: clamp(5rem, 13vh, 8rem) var(--gutter) 0; }
+.inner { width: fit-content; max-width: min(100%, 44rem); }
+.inner a, .inner button, .photos { pointer-events: auto; }
+
+h2 { font-size: clamp(2.9rem, min(6.6vw, 13vh), 6.6rem); max-width: 11ch; }
+.local { margin-top: .1rem; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.3; color: var(--mango); -webkit-text-stroke-width: .2em; }
+
+/* Story lines sit on strips, like subtitles */
+.lead { margin-top: .7rem; max-width: 36ch; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.75; text-wrap: balance; }
+.lead span { padding: .2em .6em; border-radius: .35em; background: #202a66; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.status { width: fit-content; margin-top: .9rem; padding: .35rem 1rem .2rem; border: 3px solid var(--ink); border-radius: .5rem; background: #d93a2f; font: 700 1.15rem/1.3 var(--display); transform: rotate(-2deg); }
+.fruit-photo { width: min(17rem, 55vw); aspect-ratio: 4 / 3; object-fit: cover; border: 3px solid var(--ink); border-radius: .8rem; margin-top: 1rem; }
+.photos { display: flex; gap: .6rem; margin-top: 1rem; overflow-x: auto; }
+.photos img { height: clamp(7rem, 18vh, 11rem); width: auto; max-width: none; border: 3px solid var(--ink); border-radius: .8rem; }
+
+/* Opening title, framed by the farmhouse door */
+.door .scene { padding-top: clamp(6.5rem, 19vh, 12rem); }
+.door .inner { margin: 0 auto; max-width: 74vw; text-align: center; }
+h1 { font-size: clamp(3.6rem, min(11vw, 23vh), 13rem); }
+.door .local { font-size: clamp(1.8rem, min(4vw, 8vh), 4rem); }
+.door .lead { margin-inline: auto; max-width: 60ch; }
+.door .buttons { justify-content: center; }
+
+.home h2 { font-size: clamp(2.4rem, min(4.6vw, 9.5vh), 4.8rem); max-width: 14ch; }
+.person { margin-top: .7rem; font-size: 1.7rem; line-height: 1.2; -webkit-text-stroke-width: .22em; }
+.phones a { display: inline-block; font-size: clamp(2.3rem, min(4.6vw, 9vh), 4.2rem); line-height: 1.12; color: var(--mango); text-decoration: none; font-variant-numeric: tabular-nums; }
+.phones a:hover { color: #ffe0a0; }
+.home .lead { margin-top: .4rem; }
+
+/* Gujarati letters need more room above and below */
+:lang(gu) h1, :lang(gu) h2 { line-height: 1.16; letter-spacing: 0; }
+:lang(gu) h2 { font-size: clamp(2.6rem, min(5.6vw, 11vh), 5.6rem); max-width: 13ch; }
+:lang(gu) .home h2 { font-size: clamp(2.2rem, min(4vw, 8.4vh), 4.2rem); }
+
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 5; padding: .5rem 1rem; background: var(--mango); color: var(--ink); }
+.skip:focus { top: 1rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.1rem; }
+  .scene { padding-top: 4.75rem; }
+  .brand, #to-life, #to-fruits { display: none; }
+  .top { padding-inline: .75rem; }
+  .top .btn { padding-inline: .8rem; font-size: 1rem; }
+  .links { gap: .5rem; }
+  .btn { min-height: 2.9rem; padding-inline: 1.05rem; }
+  h1 { font-size: clamp(3.4rem, 19.5vw, 7rem); }
+  h2 { font-size: clamp(2.6rem, 12.5vw, 4.2rem); }
+  .door .scene { padding-top: 21vh; }
+  .door .inner { max-width: 82vw; }
+  .home h2 { font-size: clamp(2.2rem, 10.5vw, 3.4rem); }
+  :lang(gu) h2, :lang(gu) .home h2 { font-size: clamp(2rem, 9.6vw, 3.2rem); }
+  .local { font-size: 1.6rem; }
+  .lead { margin-top: .4rem; font-size: 1.1rem; line-height: 1.7; }
+  .status { margin-top: .6rem; font-size: 1.05rem; }
+  .buttons { margin-top: .9rem; }
+}
